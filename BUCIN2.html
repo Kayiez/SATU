@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- General Styles --- */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffe4e1; /* Misty Rose */
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden; /* Prevent scrollbars when buttons move */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #d6336c;
+        }
+
+        .container {
+            text-align: center;
+            width: 90%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(214, 51, 108, 0.2);
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #d6336c;
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        /* --- Buttons & Inputs --- */
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin: 10px;
+            font-family: 'Pacifico', cursive;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+        }
+
+        .btn-yes {
+            background-color: #ff69b4; /* Hot Pink */
+            color: white;
+        }
+
+        .btn-no {
+            background-color: #ffb6c1; /* Light Pink */
+            color: white;
+            position: absolute; /* Needed for movement */
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ffb6c1;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            box-sizing: border-box; /* Fix padding issues */
+        }
+
+        /* --- Hidden Pages Logic --- */
+        .page {
+            display: none;
+            animation: fadeIn 1s;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Page 3: Visuals --- */
+        .heart-beat {
+            width: 100px;
+            height: 100px;
+            background-color: red;
+            position: relative;
+            transform: rotate(-45deg);
+            animation: heartbeat 1.2s infinite;
+            margin: 20px auto;
+        }
+
+        .heart-beat:before, .heart-beat:after {
+            content: "";
+            width: 100px;
+            height: 100px;
+            background-color: red;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .heart-beat:before { top: -50px; left: 0; }
+        .heart-beat:after { top: 0; left: 50px; }
+
+        @keyframes heartbeat {
+            0% { transform: rotate(-45deg) scale(1); }
+            15% { transform: rotate(-45deg) scale(1.3); }
+            30% { transform: rotate(-45deg) scale(1); }
+            45% { transform: rotate(-45deg) scale(1.3); }
+            100% { transform: rotate(-45deg) scale(1); }
+        }
+
+        .photo-grid {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .photo-placeholder {
+            width: 100px;
+            height: 100px;
+            background-color: #ddd;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-size: 0.8rem;
+        }
+
+        /* --- Cursor Trail --- */
+        .trail {
+            position: absolute;
+            color: #ff69b4;
+            pointer-events: none;
+            font-size: 20px;
+            animation: fadeOut 1s forwards;
+            z-index: 5;
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; transform: scale(0.5); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Container for all pages -->
+    <div class="container">
+        
+        <!-- PAGE 1: The Question -->
+        <div id="page1" class="page active">
+            <h1>My Love,</h1>
+            <p>Do you feel the same way I do?</p>
+            <div style="position: relative; height: 100px;">
+                <!-- The Yes Button -->
+                <button class="btn btn-yes" onclick="goToPage(2)">Yes, I do</button>
+                <!-- The Runaway No Button -->
+                <button class="btn btn-no" id="noBtn" onmouseover="moveButton()">No, leave me alone</button>
+            </div>
+        </div>
+
+        <!-- PAGE 2: Date Scheduler -->
+        <div id="page2" class="page">
+            <h1>Let's plan a date! ❤️</h1>
+            <div class="form-group">
+                <label>When?</label>
+                <input type="date" id="datePicker">
+            </div>
+            <div class="form-group">
+                <label>What time?</label>
+                <input type="time" id="timePicker">
+            </div>
+            <div class="form-group">
+                <label>What should we do?</label>
+                <select id="activitySelect">
+                    <option value="coffee">Coffee ☕</option>
+                    <option value="jogging">Jogging 🏃‍♂️</option>
+                    <option value="movie">Movie 🍿</option>
+                </select>
+            </div>
+            <button class="btn btn-yes" onclick="finish()">Continue</button>
+        </div>
+
+        <!-- PAGE 3: The Gift -->
+        <div id="page3" class="page">
+            <h1>I Love You!</h1>
+            
+            <!-- Photo Cards (Replace background-color with url('your-image.jpg') for real photos) -->
+            <div class="photo-grid">
+                <style>
+                body {
+                  background-image: url(C:\Users\ais\Downloads\image\lv1.jpg);
+                }
+                </style>
+                <div class="photo-placeholder">
+                    <img src="C:\Users\ais\Downloads\image\lv3.jpg" alt="my favorite girl" width="100"></div>
+                <div class="photo-placeholder">
+                    <img src="C:\Users\ais\Downloads\image\lv2.jpg" alt="my beuatiful gf" width="100"></div>
+                <div class="photo-placeholder">
+                    <img src="C:\Users\ais\Downloads\image\lv4.jpg" alt="my only one" width="100"></div>
+            </div>
+
+            <!-- Beating Heart Animation -->
+            <div class="heart-beat"></div>
+            
+            <p style="font-family: 'Pacifico', cursive; font-size: 1.5rem;">Forever Yours, <br> ❤️ Rose</p>
+        </div>
+
+    </div>
+
+    <script>
+        // --- Logic to switch pages ---
+        function goToPage(pageNumber) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            // Show requested page
+            document.getElementById('page' + pageNumber).classList.add('active');
+        }
+
+        function finish() {
+            const date = document.getElementById('datePicker').value;
+            const time = document.getElementById('timePicker').value;
+            const activity = document.getElementById('activitySelect').value;
+
+            if(!date || !time) {
+                alert("Please fill in the date and time first!");
+                return;
+            }
+
+            alert(`Awesome! We are going on a ${activity} date on ${date} at ${time}!`);
+            goToPage(3);
+        }
+
+        // --- The Runaway Button Logic ---
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const container = document.querySelector('.container');
+            
+            // Calculate random position within the container
+            // We subtract the button size to keep it inside
+            const maxX = container.offsetWidth - btn.offsetWidth;
+            const maxY = container.offsetHeight - btn.offsetHeight;
+
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            // Apply new position (relative to container)
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+        }
+
+        // --- Cursor Trail Animation ---
+        document.addEventListener('mousemove', function(e) {
+            createHeart(e.clientX, e.clientY);
+        });
+
+        function createHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.innerHTML = '♥';
+            heart.className = 'trail';
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            
+            document.body.appendChild(heart);
+
+            // Remove the heart after animation finishes
+            setTimeout(() => {
+                heart.remove();
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
